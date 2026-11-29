@@ -228,15 +228,15 @@ const { open = true } = Astro.props;
       return;
     }
 
-    // Delay showing by 1.5 seconds
+    // Delay showing by 3 seconds
     setTimeout(() => {
-      console.log('[QuickActionPopup] 1.5s delay complete — showing popup');
+      console.log('[QuickActionPopup] 3s delay complete — showing popup');
       const popup = document.getElementById('quick-action-popup');
       if (popup) {
         popup.style.display = 'flex';
         console.log('[QuickActionPopup] Popup displayed');
       }
-    }, 1500);
+    }, 3000);
 
     // Global document click listener — close on backdrop click
     document.addEventListener('click', (e) => {
