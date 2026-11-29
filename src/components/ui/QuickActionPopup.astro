@@ -1,0 +1,293 @@
+---
+interface Props {
+  open?: boolean;
+}
+
+const { open = true } = Astro.props;
+---
+
+{open && (
+  <div
+    id="quick-action-popup"
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden md:flex"
+    aria-modal="true"
+    role="dialog"
+    aria-label="Quick actions"
+  >
+    <div
+      class="bg-[var(--void)] border border-[var(--border)] rounded-[var(--radius-lg)] p-[var(--spacing-gap-lg)] max-w-md w-full mx-[var(--spacing-gap-md)] shadow-2xl"
+      onclick="event.stopPropagation()"
+    >
+      <div class="flex justify-between items-start mb-[var(--spacing-gap-md)]">
+        <h3 class="font-[family-name:var(--font-mono)] text-[var(--text-base)] font-bold text-[var(--text-1)]">
+          Quick Actions
+        </h3>
+        <button
+          id="close-popup"
+          class="text-[var(--text-3)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          aria-label="Close"
+          onclick="quickActionClose()"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-[var(--spacing-gap-sm)]">
+        <!-- Column 1: Calls -->
+        <div class="flex flex-col gap-[var(--spacing-gap-sm)]">
+          <a
+            id="phone-call"
+            href="tel:+21620709765"
+            class="card glass-hover flex flex-col items-center justify-center gap-[var(--spacing-gap-xs)] px-[var(--spacing-gap-sm)] py-[var(--spacing-gap-md)] min-h-[64px] no-underline hover-lift transition-all duration-200 border border-[var(--border)] text-center cursor-pointer"
+            onclick="quickActionPhone()"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-[var(--accent)] shrink-0"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 0 7h0.12"></path>
+            </svg>
+            <span class="font-[family-name:var(--font-mono)] text-[var(--text-xs)] text-[var(--text-1)] leading-tight">
+              Phone Call
+            </span>
+          </a>
+          <a
+            id="whatsapp-call"
+            href="https://wa.me/21620709765"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card glass-hover flex flex-col items-center justify-center gap-[var(--spacing-gap-xs)] px-[var(--spacing-gap-sm)] py-[var(--spacing-gap-md)] min-h-[64px] no-underline hover-lift transition-all duration-200 border border-[var(--border)] text-center cursor-pointer"
+            onclick="quickActionWhatsApp()"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 640 640"
+              fill="currentColor"
+              class="text-[var(--accent)] shrink-0"
+            >
+              <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"></path>
+            </svg>
+            <span class="font-[family-name:var(--font-mono)] text-[var(--text-xs)] text-[var(--text-1)] leading-tight">
+              WhatsApp Call
+            </span>
+          </a>
+        </div>
+
+        <!-- Column 2: Service & CV -->
+        <div class="flex flex-col gap-[var(--spacing-gap-sm)]">
+          <button
+            id="demande-service"
+            class="card glass-hover flex flex-col items-center justify-center gap-[var(--spacing-gap-xs)] px-[var(--spacing-gap-sm)] py-[var(--spacing-gap-md)] min-h-[64px] no-underline hover-lift transition-all duration-200 border border-[var(--border)] text-center cursor-pointer"
+            onclick="quickActionService()"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-[var(--accent)] shrink-0"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span class="font-[family-name:var(--font-mono)] text-[var(--text-xs)] text-[var(--text-1)] leading-tight">
+              Demande Service
+            </span>
+          </button>
+          <a
+            id="download-cv"
+            href="/assets/aymen_ben_yedder_resume.pdf"
+            download
+            class="card glass-hover flex flex-col items-center justify-center gap-[var(--spacing-gap-xs)] px-[var(--spacing-gap-sm)] py-[var(--spacing-gap-md)] min-h-[64px] no-underline hover-lift transition-all duration-200 border border-[var(--border)] text-center cursor-pointer"
+            onclick="quickActionDownload()"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-[var(--accent)] shrink-0"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="font-[family-name:var(--font-mono)] text-[var(--text-xs)] text-[var(--text-1)] leading-tight">
+              Download CV
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-[var(--spacing-gap-md)] text-[var(--text-2xs)] text-[var(--text-3)] text-center font-[family-name:var(--font-mono)]">
+        Close to continue browsing
+      </p>
+    </div>
+  </div>
+)}
+
+<script data-cfasync="false">
+  (function() {
+    console.log('[QuickActionPopup] ============ SCRIPT START ============');
+
+    // ── REGION DETECTION ──
+    // North America = IANA timezone starts with America/
+    var isNorthAmerica = false;
+    var phoneNumber = '+21620709765';
+    var waNumber = '21620709765';
+    var cvHref = '/assets/Aymen_ben_Yedder_resumeTN.pdf';
+    var cvDownloadName = 'Aymen_ben_Yedder_resumeTN.pdf';
+
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && tz.startsWith('America/')) {
+        isNorthAmerica = true;
+        phoneNumber = '+15873177077';
+        cvHref = '/assets/aymen_ben_yedder_resume_ca.pdf';
+        cvDownloadName = 'aymen_ben_yedder_resume_ca.pdf';
+      }
+    } catch(e) {}
+
+    // Apply region-specific hrefs to rendered links
+    var phoneEl = document.getElementById('phone-call');
+    if (phoneEl) {
+      phoneEl.href = 'tel:' + phoneNumber;
+    }
+    var waEl = document.getElementById('whatsapp-call');
+    if (waEl && isNorthAmerica) {
+      waEl.style.display = 'none';
+    }
+    var cvEl = document.getElementById('download-cv');
+    if (cvEl) {
+      cvEl.href = cvHref;
+      cvEl.download = cvDownloadName;
+    }
+
+    // ── EXTENSIVE CLICK LOGGING ──
+    // Log EVERY click on the page to troubleshoot slide/zoom issue
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      const targetId = target.id || 'no-id';
+      const targetTag = target.tagName;
+      const targetClass = target.className || 'no-class';
+      const targetHref = target.getAttribute('href') || 'no-href';
+      const computedStyle = window.getComputedStyle(target);
+      const transform = computedStyle.transform;
+      const transition = computedStyle.transition;
+
+      console.log('[CLICK-LOG] tag=' + targetTag + ' | id=' + targetId + ' | class=' + targetClass + ' | href=' + targetHref + ' | transform=' + transform + ' | transition=' + transition);
+
+      // Check if clicking a tel: or mailto: link on desktop
+      if (targetHref && (targetHref.startsWith('tel:') || targetHref.startsWith('mailto:'))) {
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        console.log('[CLICK-LOG] tel/mailto link clicked | isMobile=' + isMobile);
+        if (!isMobile) {
+          console.log('[CLICK-LOG] Preventing default on tel/mailto on desktop');
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }
+    }, true); // capture phase
+
+    // Hide on desktop — only show on mobile
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    console.log('[QuickActionPopup] Is mobile: ' + isMobile);
+
+    if (!isMobile) {
+      console.log('[QuickActionPopup] Desktop detected — hiding popup');
+      const popup = document.getElementById('quick-action-popup');
+      if (popup) popup.style.display = 'none';
+      return;
+    }
+
+    // Delay showing by 1.5 seconds
+    setTimeout(() => {
+      console.log('[QuickActionPopup] 1.5s delay complete — showing popup');
+      const popup = document.getElementById('quick-action-popup');
+      if (popup) {
+        popup.style.display = 'flex';
+        console.log('[QuickActionPopup] Popup displayed');
+      }
+    }, 1500);
+
+    // Global document click listener — close on backdrop click
+    document.addEventListener('click', (e) => {
+      if (e.target.id === 'quick-action-popup') {
+        console.log('[QuickActionPopup] Backdrop clicked, closing');
+        quickActionClose();
+      }
+    }, true);
+
+    window.quickActionClose = function() {
+      console.log('[QuickActionPopup] quickActionClose() called');
+      const popup = document.getElementById('quick-action-popup');
+      if (popup) {
+        popup.style.display = 'none';
+        console.log('[QuickActionPopup] Popup hidden');
+      }
+    };
+
+    window.quickActionPhone = function() {
+      console.log('[QuickActionPopup] Phone Call clicked');
+      quickActionClose();
+      window.location.href = 'tel:' + phoneNumber;
+    };
+
+    window.quickActionWhatsApp = function() {
+      console.log('[QuickActionPopup] WhatsApp Call clicked');
+      quickActionClose();
+      window.open('https://wa.me/' + waNumber, '_blank');
+    };
+
+    window.quickActionService = function() {
+      console.log('[QuickActionPopup] Demande Service clicked');
+      quickActionClose();
+      window.location.hash = '#contact';
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    window.quickActionDownload = function() {
+      console.log('[QuickActionPopup] Download CV clicked');
+      quickActionClose();
+      const link = document.createElement('a');
+      link.href = cvHref;
+      link.download = cvDownloadName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    console.log('[QuickActionPopup] ============ SCRIPT END ============');
+  })();
+</script>

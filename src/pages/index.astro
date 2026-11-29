@@ -415,13 +415,17 @@ const FALLBACK_FAQS = [
       <div class="card px-[var(--card-px)] py-[var(--card-py)]">
         <div class="flex flex-col gap-[var(--spacing-gap-md)]">
           <p class="text-[length:var(--text-small)] text-[var(--text-2)] leading-relaxed">Prefer instant messaging? Reach out directly on WhatsApp or give me a call.</p>
-          <a href="https://wa.me/21625200688" target="_blank" rel="noopener noreferrer" class="card glass-hover px-[var(--spacing-gap-md)] py-[var(--spacing-gap-md)] flex items-center gap-[var(--spacing-gap-sm)] no-underline hover-lift transition-all duration-200">
+          <a id="contact-whatsapp" href="https://wa.me/21620709765" target="_blank" rel="noopener noreferrer" class="card glass-hover px-[var(--spacing-gap-md)] py-[var(--spacing-gap-md)] flex items-center gap-[var(--spacing-gap-sm)] no-underline hover-lift transition-all duration-200">
             <span class="text-[length:var(--text-base)]">WhatsApp</span>
-            <span class="text-[length:var(--text-2xs)] text-[var(--text-3)] font-[family-name:var(--font-mono)] ml-auto">+216 25 200 688</span>
+            <span class="text-[length:var(--text-2xs)] text-[var(--text-3)] font-[family-name:var(--font-mono)] ml-auto">+216 20 709 765</span>
           </a>
-          <a href="tel:+21625200688" class="card glass-hover px-[var(--spacing-gap-md)] py-[var(--spacing-gap-md)] flex items-center gap-[var(--spacing-gap-sm)] no-underline hover-lift transition-all duration-200">
+          <a id="contact-phone" href="tel:+21620709765" class="card glass-hover px-[var(--spacing-gap-md)] py-[var(--spacing-gap-md)] flex items-center gap-[var(--spacing-gap-sm)] no-underline hover-lift transition-all duration-200">
             <span class="text-[length:var(--text-base)]">Phone Call</span>
-            <span class="text-[length:var(--text-2xs)] text-[var(--text-3)] font-[family-name:var(--font-mono)] ml-auto">+216 25 200 688</span>
+            <span class="text-[length:var(--text-2xs)] text-[var(--text-3)] font-[family-name:var(--font-mono)] ml-auto">+216 20 709 765</span>
+          </a>
+          <a id="contact-cv" href="/assets/Aymen_ben_Yedder_resumeTN.pdf" download class="card glass-hover px-[var(--spacing-gap-md)] py-[var(--spacing-gap-md)] flex items-center gap-[var(--spacing-gap-sm)] no-underline hover-lift transition-all duration-200">
+            <span class="text-[length:var(--text-base)]">Download CV</span>
+            <span class="text-[length:var(--text-2xs)] text-[var(--text-3)] font-[family-name:var(--font-mono)] ml-auto">Tunisian CV</span>
           </a>
         </div>
       </div>
@@ -565,4 +569,43 @@ article.card:hover .language-flag { opacity: 1; transform: scale(1.15); }
       }
     });
   }
+</script>
+
+<script>
+  // Region-specific contact links
+  // North America = IANA timezone starts with America/
+  (function() {
+    var isNorthAmerica = false;
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && tz.startsWith('America/')) {
+        isNorthAmerica = true;
+      }
+    } catch(e) {}
+
+    if (isNorthAmerica) {
+      // Hide WhatsApp for North American visitors
+      var waEl = document.getElementById('contact-whatsapp');
+      if (waEl) waEl.style.display = 'none';
+
+      // Switch phone to Canadian number
+      var phoneEl = document.getElementById('contact-phone');
+      if (phoneEl) {
+        phoneEl.href = 'tel:+15873177077';
+        var spans = phoneEl.getElementsByTagName('span');
+        if (spans[0]) spans[0].textContent = 'Phone Call';
+        if (spans[1]) spans[1].textContent = '+1 587 317 7077';
+      }
+
+      // Switch CV to Canadian version
+      var cvEl = document.getElementById('contact-cv');
+      if (cvEl) {
+        cvEl.href = '/assets/aymen_ben_yedder_resume_ca.pdf';
+        cvEl.download = 'aymen_ben_yedder_resume_ca.pdf';
+        var cvSpans = cvEl.getElementsByTagName('span');
+        if (cvSpans[0]) cvSpans[0].textContent = 'Download CV';
+        if (cvSpans[1]) cvSpans[1].textContent = 'Canadian CV';
+      }
+    }
+  })();
 </script>
