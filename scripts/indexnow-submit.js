@@ -10,6 +10,8 @@
  */
 
 import https from 'https';
+import fs from 'fs';
+import path from 'path';
 import readline from 'readline';
 
 const INDEX_NOW_KEY = process.env.INDEX_NOW_KEY || 'a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6';
@@ -99,28 +101,67 @@ function submitToIndexNow(urlList) {
 }
 
 /**
- * Parse command-line arguments or stdin
+ * Read canonical, indexable URLs from the built sitemap.
+ * Default source when no URLs are passed on the command line.
+ * Excludes the 404 page and any non-http entry.
+ * @returns {string[]}
+ */
+function readSitemapUrls() {
+  const candidates = [
+    path.join(process.cwd(), 'dist', 'sitemap-0.xml'),
+    path.join(process.cwd(), 'dist', 'sitemap-index.xml'),
+  ];
+  const file = candidates.find((f) => fs.existsSync(f));
+
+  if (!file) {
+    console.warn('⚠️  No built sitemap found in dist/. Run `npm run build` first, or pass URLs explicitly.');
+    return [];
+  }
+
+  const xml = fs.readFileSync(file, 'utf-8');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  return urls.filter((u) => u.startsWith('http') && !/\/404\/?$/.test(u));
+}
+
+/**
+ * Read newline-separated URLs from stdin (opt-in via --stdin).
+ * @returns {Promise<string[]>}
+ */
+async function readStdinUrls() {
+  const urls = [];
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+    terminal: false
+  });
+
+  for await (const line of rl) {
+    const url = line.trim();
+    if (url && url.startsWith('http')) {
+      urls.push(url);
+    }
+  }
+
+  return urls;
+}
+
+/**
+ * Parse command-line arguments, stdin (opt-in), or the built sitemap.
  */
 async function main() {
-  let urls = [];
+  const args = process.argv.slice(2);
+  const dryRun = args.includes('--dry-run') || args.includes('--dry');
+  const useStdin = args.includes('--stdin');
 
-  // Check command-line arguments
-  if (process.argv.length > 2) {
-    urls = process.argv.slice(2);
-  } else if (!process.stdin.isTTY) {
-    // Read from stdin if piped
-    const rl = readline.createInterface({
-      input: process.stdin,
-      output: process.stdout,
-      terminal: false
-    });
+  let urls = args.filter((a) => !a.startsWith('--'));
 
-    for await (const line of rl) {
-      const url = line.trim();
-      if (url && url.startsWith('http')) {
-        urls.push(url);
-      }
-    }
+  if (urls.length === 0 && useStdin) {
+    urls = await readStdinUrls();
+  }
+
+  // Default: submit every canonical URL present in the built sitemap.
+  if (urls.length === 0) {
+    urls = readSitemapUrls();
   }
 
   if (urls.length === 0) {
@@ -129,28 +170,48 @@ async function main() {
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Usage:
-  node scripts/indexnow-submit.js <url1> [url2] [url3] ...
-  node scripts/indexnow-submit.js < urls.txt
+  node scripts/indexnow-submit.js                       # read URLs from dist/sitemap-0.xml
+  node scripts/indexnow-submit.js --dry-run             # print the sitemap URL list, no network
+  node scripts/indexnow-submit.js --stdin < urls.txt    # read URLs from stdin
+  node scripts/indexnow-submit.js <url1> [url2] [...]   # submit explicit URLs
+
+Note: 'npm run indexnow -- --dry-run' does NOT work -- npm consumes
+'--dry-run' as its own flag and the script submits for real. Use the
+'node' form above for dry runs.
 
 Environment:
   INDEX_NOW_KEY (default: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6)
+  CI            (when set, a network failure is non-fatal)
 
 Examples:
-  node scripts/indexnow-submit.js https://aymen.benyedder.top/blog/new-post.html
-  echo "https://aymen.benyedder.top/blog/post1.html" | node scripts/indexnow-submit.js
+  npm run indexnow
+  node scripts/indexnow-submit.js --dry-run
+  node scripts/indexnow-submit.js https://aymen.benyedder.top/blog/new-post/
 `);
     process.exit(1);
   }
 
-  console.log(`\n🚀 Submitting ${urls.length} URL${urls.length !== 1 ? 's' : ''} to IndexNow...`);
-  console.log(`   Domain: ${DOMAIN}`);
+  console.log(`\n📋 URLs to submit (${urls.length}):`);
+  urls.forEach((u, i) => console.log(`   ${i + 1}. ${u}`));
+  console.log(`\n🚀 Domain: ${DOMAIN}`);
   console.log(`   Key: ${INDEX_NOW_KEY.substring(0, 8)}...`);
+  console.log(`   Mode: ${dryRun ? 'dry-run (no network request)' : 'live'}`);
+
+  if (dryRun) {
+    console.log('\n✅ Dry run complete — nothing submitted.');
+    process.exit(0);
+  }
 
   try {
     const success = await submitToIndexNow(urls);
     process.exit(success ? 0 : 1);
   } catch (error) {
     console.error('❌ Submission failed:', error.message);
+    // CI must not fail on missing outbound network access.
+    if (process.env.CI) {
+      console.warn('⚠️  CI environment: treating network failure as non-fatal.');
+      process.exit(0);
+    }
     process.exit(1);
   }
 }
