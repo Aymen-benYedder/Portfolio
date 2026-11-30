@@ -14,7 +14,7 @@ export interface Props {
 const {
   title,
   description,
-  canonical = 'https://aymen.benyedder.top/',
+  canonical,
   image = 'https://aymen.benyedder.top/assets/img/preview-og.png',
   imageWidth = 1200,
   imageHeight = 627,
@@ -22,11 +22,27 @@ const {
   ogType = 'website',
   noIndex = false,
 } = Astro.props;
+
+// Safe canonical default (T2): when a page omits `canonical`, derive it from the
+// current build/request URL instead of silently defaulting every page to the
+// homepage. Normalize to the site's canonical form: https, non-www origin and a
+// trailing slash (strip a stray `index.html`). An explicit prop still wins.
+const canonicalHref =
+  canonical ??
+  (() => {
+    const origin = (Astro.site ?? new URL('https://aymen.benyedder.top')).origin;
+    let path = Astro.url.pathname.replace(/index\.html$/, '');
+    if (!path.endsWith('/')) path += '/';
+    return `${origin}${path}`;
+  })();
+
 const pageTitle = title.includes('AYMEN.DEV') ? title : `${title} | AYMEN.DEV`;
 ---
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
+<!-- T1: site is dark-only (matches --void in globals.css), so a single theme-color applies -->
+<meta name="theme-color" content="#0A0A0B" />
 <meta name="author" content="Aymen Ben Yedder — Senior DevOps Engineer" />
 <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
 <meta name="language" content="en" />
@@ -36,7 +52,7 @@ const pageTitle = title.includes('AYMEN.DEV') ? title : `${title} | AYMEN.DEV`;
 <meta name="ICBM" content="33.343355, 10.490444" />
 
 <meta property="og:type" content={ogType} />
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={canonicalHref} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />
@@ -47,9 +63,9 @@ const pageTitle = title.includes('AYMEN.DEV') ? title : `${title} | AYMEN.DEV`;
 <meta property="og:site_name" content="AYMEN.DEV" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={canonical} />
+<meta name="twitter:url" content={canonicalHref} />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
 
-<link rel="canonical" href={canonical} />
+<link rel="canonical" href={canonicalHref} />
