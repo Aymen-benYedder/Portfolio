@@ -13,6 +13,9 @@ export interface StaticPost {
     url: string;
     alt: string;
     caption?: string;
+    /** Intrinsic dimensions, so the article hero reserves layout space (CLS). */
+    width?: number;
+    height?: number;
   };
   ogImage?: string;
   seoTitle?: string;
@@ -1622,6 +1625,8 @@ sudo ufw enable</code></pre>
     readingTime: 16,
     image: {
       url: 'https://aymen.benyedder.top/assets/npm-vs-pnpm-vs-yarn-vs-bun-2026.webp',
+      width: 1408,
+      height: 768,
       alt: 'Benchmark comparison chart showing npm, pnpm, Yarn, and Bun package managers with install speed, disk usage, and adoption metrics',
       caption: 'Package manager comparison: install speed, disk usage, and market adoption trends (2026)'
     },
@@ -6956,6 +6961,8 @@ groups:
     description: 'AI coding agents in CI/CD work best as review gates, not generators. Hybrid-strict gates cut defect escape 40% and review time 55% in 2026.',
     image: {
       url: '/assets/img/agentic-ai-cicd-review-gates-2026.webp',
+      width: 1424,
+      height: 752,
       alt: 'Agentic AI coding agents in a CI/CD review gate analyze a pull request diff and post advisory findings while a human keeps merge authority',
       caption: 'The agentic AI review gate: the agent flags risk on every pull request, and a human approves the merge.',
     },
@@ -7233,6 +7240,8 @@ jobs:
     description: '41% of code is AI-generated, yet only 29% of devs trust it. How to review AI code: failure modes, 10-point checklist, trust tiers, tooling.',
     image: {
       url: '/assets/img/ai-code-review-verification-2026.webp',
+      width: 1200,
+      height: 630,
       alt: 'Developer reviewing AI-generated code on a dark terminal with warning indicators and a verification checklist, emerald neon accents',
       caption: 'In 2026 the senior skill is verification: assume AI output is compromised until it runs, tests, and reviews clean.',
     },
@@ -7461,6 +7470,8 @@ jobs:
     description: 'GitOps auto-sync problems are real — unchecked reconciliation rolls back good deploys at 3 AM. Here\'s how human approval gates, selective self-heal, and dry-run guardrails fix it in 2026.',
     image: {
       url: '/assets/img/gitops-reconciliation-meme.png',
+      width: 1920,
+      height: 1080,
       alt: 'A meme about GitOps auto-sync: the reconciliation loop rolling back a good deployment without a human approval gate',
       caption: 'The reconciliation loop, left to its own devices at 3 AM.',
     },
@@ -7712,6 +7723,8 @@ Ecosystem hardening: <a href="https://www.infoq.com/news/2026/02/28/argocd-3-3-s
 description: 'Add AI to your web app in 5 steps: pick the right API, structure output, add context, keep a human in the loop, and measure cost. Real example included.',
     image: {
       url: '/assets/img/web-app-ai.webp',
+      width: 1424,
+      height: 752,
       alt: 'Illustration of adding AI to a web application: a web app connected to a managed AI model API, with structured data flowing back through validation and a human review step',
       caption: 'The pattern: a web app calls a managed AI API and gets validated, structured data back.',
     },
@@ -7930,6 +7943,8 @@ const { object } = await generateObject({
     seoDescription: 'A practical guide to RAG in production: when it makes sense, fullstack architecture, chunking, hybrid search, reranking, eval, and security.',
     image: {
       url: '/assets/img/rag-b2b-saas-production-guide-2026.jpg',
+      width: 1376,
+      height: 768,
       alt: 'RAG pipeline for B2B SaaS: documents are ingested, chunked, and embedded into a vector store, then retrieved and reranked to ground an LLM answer with citations',
       caption: 'The RAG pipeline: ingest, embed, retrieve, rerank, generate — with access control enforced before context ever reaches the model.',
     },
@@ -8208,12 +8223,14 @@ export async function answerSupportQuestion(
   {
     id: 'post-linux-vs-windows-2026',
     title: 'Why Do So Many Developers Prefer Linux Over Windows? (2026 Guide)',
-    seoTitle: 'Why Developers Prefer Linux Over Windows (2026 Guide)',
+    seoTitle: 'Why Developers Prefer Linux Over Windows 2026',
     slug: 'why-developers-prefer-linux-over-windows-2026',
     description: 'Not every developer uses Linux — but a large share of backend, DevOps, and open-source developers do. Here are the practical reasons, with real numbers, in plain language.',
-    seoDescription: 'Why developers choose Linux over Windows: free, terminal-first, matches production servers (61% of known web servers), lighter on resources, stricter security, simpler installs.',
+    seoDescription: 'Why developers choose Linux over Windows: free, terminal-first, matches production servers (61% of known web servers), lighter on resources, stricter security.',
     image: {
       url: '/assets/img/linux-vs-windows-2026.jpg',
+      width: 800,
+      height: 763,
       alt: 'Linux vs Windows for development: Linux powers about 61% of known web servers and every TOP500 supercomputer since 2017, while Windows still wins for gaming, design, and office software',
       caption: 'Linux vs Windows in 2026: the choice depends on what you are building — servers and DevOps favor Linux, gaming and design favor Windows.',
     },
@@ -8357,10 +8374,10 @@ export async function answerSupportQuestion(
   {
     id: 'post-kubernetes-2026-when-you-need-it',
     title: 'Kubernetes in 2026: When You Actually Need It (and When You Don\'t)',
-    seoTitle: 'Kubernetes in 2026: When You Actually Need It (and When You Don\'t)',
+    seoTitle: 'Kubernetes in 2026: When You Actually Need It',
     slug: 'kubernetes-in-2026-when-you-actually-need-it',
     description: 'Kubernetes runs in 82% of containerized production environments — but that does not mean every team should use it. Here is how to decide, with real numbers and a simple framework.',
-    seoDescription: 'Kubernetes in 2026: 82% of container users run it in production, yet most small teams do not need it. A plain-language guide to when Kubernetes pays off, when it is overkill, and what to use instead.',
+    seoDescription: 'Kubernetes in 2026: 82% of container users run it in production, yet most small teams do not need it. When it pays off, and what to use instead.',
     publishedAt: '2026-09-23',
     categories: ['DevOps', 'Kubernetes'],
     tags: ['Kubernetes', 'Docker', 'DevOps', 'Cloud', 'Containers', 'Infrastructure', 'Scaling', 'Platform Engineering'],
@@ -8547,12 +8564,14 @@ export async function answerSupportQuestion(
   {
     id: 'post-ai-support-copilot-xgboost-rag-fastapi',
     title: 'One Ticket In, One Smart Reply Out: How to Build an AI Support Copilot with XGBoost, RAG, and FastAPI',
-    seoTitle: 'How to Build an AI Support Copilot with XGBoost, RAG, and FastAPI',
+    seoTitle: 'AI Support Copilot: XGBoost, RAG & FastAPI',
     slug: 'ai-support-copilot-xgboost-rag-fastapi',
     description: 'A practical guide to building an AI support copilot: XGBoost predicts ticket priority and churn risk, RAG retrieves past resolutions from a vector database, and FastAPI serves it all as a clean REST API.',
-    seoDescription: 'Build an AI support copilot step by step: XGBoost for ticket priority and churn prediction, RAG with Chroma for retrieving past resolutions, LangChain for the agent, and FastAPI for the REST API — with full code and Docker deployment.',
+    seoDescription: 'Build an AI support copilot: XGBoost predicts ticket priority and churn risk, RAG retrieves past resolutions, and FastAPI serves it as a clean REST API.',
     image: {
       url: '/assets/img/ai-support-copilot-xgboost-rag-fastapi.jpg',
+      width: 1424,
+      height: 748,
       alt: 'AI support copilot architecture: an incoming ticket is scored by XGBoost for priority and churn risk, matched against past resolutions in a Chroma vector database, and drafted into a reply by a LangChain agent served through FastAPI',
       caption: 'The AI support copilot pipeline: predict, retrieve, draft — one ticket in, one smart reply out.',
     },

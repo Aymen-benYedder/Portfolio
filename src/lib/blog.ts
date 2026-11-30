@@ -19,6 +19,9 @@ export interface BlogPost {
     url: string;
     alt: string;
     caption?: string;
+    /** Intrinsic dimensions, so the article hero reserves layout space (CLS). */
+    width?: number;
+    height?: number;
   };
   ogImage?: string;
   author?: {
@@ -80,6 +83,8 @@ function normalizeSanityPost(post: SanityDocument): BlogPost {
     featured: post.featured,
     image: post.image?.asset ? {
       url: urlFor(post.image.asset).width(1200).height(630).url(),
+      width: 1200,
+      height: 630,
       alt: post.image.alt || '',
       caption: post.image.caption,
     } : undefined,
