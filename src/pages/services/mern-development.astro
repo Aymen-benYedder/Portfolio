@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import DeployMeta from '@components/ui/DeployMeta.astro';
 import ServiceSchema from '@components/seo/ServiceSchema.astro';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Services', url: 'https://aymen.benyedder.top/services/' },
+  { name: 'MERN Stack Development', url: 'https://aymen.benyedder.top/services/mern-development/' },
+];
 ---
 
 <BaseLayout title="MERN Stack Development" description="Expert MERN Stack development delivering scalable, high-performance web applications with React, Node.js, MongoDB, and Express.js." canonical="https://aymen.benyedder.top/services/mern-development/">
-  <BreadcrumbSchema items={[{ name: 'Home', url: 'https://aymen.benyedder.top/' }, { name: 'Services', url: 'https://aymen.benyedder.top/services/' }, { name: 'MERN Stack Development', url: 'https://aymen.benyedder.top/services/mern-development/' }]} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
   <ServiceSchema name="MERN Stack Development" description="Expert MERN Stack development delivering scalable, high-performance web applications with React, Node.js, MongoDB, and Express.js." url="https://aymen.benyedder.top/services/mern-development/" serviceTypes={['MERN Stack Development', 'Full-Stack Web Development', 'React Applications', 'Node.js Backend', 'API Development']} />
 
   <div class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--section-gap)]">
@@ -35,6 +43,21 @@ import ServiceSchema from '@components/seo/ServiceSchema.astro';
         <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] px-[10px] py-[4px] border border-[var(--border)] text-[var(--text-2)]">Docker</span>
         <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] px-[10px] py-[4px] border border-[var(--border)] text-[var(--text-2)]">GitHub Actions</span>
       </div>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Who this is for</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">For teams that need one coherent JavaScript product rather than a set of disconnected parts. That includes startups shipping a first version that has to hold up in production, and established products that need a React front end or a Node.js API rebuilt on a maintainable foundation. If you already have a backend you are happy with, the work can stay on the front end. If you are starting from scratch, the full stack is designed together so the data model, the API, and the interface decisions agree with each other from day one.</p>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">How a project is delivered</h2>
+      <ol class="space-y-[var(--spacing-gap-sm)] list-decimal list-inside">
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Scope and data model</strong> — Define the entities, relationships, and the queries the product actually needs before building screens.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Build the API</strong> — Express routes, validation, authentication (JWT/OAuth) and tests, documented so the front end builds against a stable contract.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Build the interface</strong> — React components wired to the API, with loading, empty, error, and permission states handled rather than left as afterthoughts.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Deploy and harden</strong> — Docker image, CI/CD pipeline, environment configuration, and monitoring so it runs the same on every machine.</li>
+      </ol>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Where it's been used</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">I have applied full-stack JavaScript on production work including Riskvision, a safety management platform where I built features and owned deployments, and Lavocato, an on-demand services platform where I built the front end and handled releases. The deployment side of that work follows the same discipline described on the infrastructure service: containerize the application, automate the pipeline, and monitor it after launch. After handoff the codebase is documented and supported, so maintenance does not depend on the original author staying involved.</p>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">The data layer does not have to be MongoDB. The same stack runs on PostgreSQL or MySQL when the domain is relational — orders, invoices, permissions, reporting — and the choice is made from the queries the product actually needs rather than from a template. All three databases are part of my day-to-day toolset, so the decision is reversible early and cheap and expensive later, which is exactly why it gets made first.</p>
     </div>
 
     <div class="text-center mt-[var(--spacing-gap-lg)]">

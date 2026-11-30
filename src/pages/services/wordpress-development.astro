@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import DeployMeta from '@components/ui/DeployMeta.astro';
 import ServiceSchema from '@components/seo/ServiceSchema.astro';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Services', url: 'https://aymen.benyedder.top/services/' },
+  { name: 'WordPress Development', url: 'https://aymen.benyedder.top/services/wordpress-development/' },
+];
 ---
 
 <BaseLayout title="WordPress Development" description="Professional WordPress development including custom themes, plugin development, WooCommerce setup, and performance optimization." canonical="https://aymen.benyedder.top/services/wordpress-development/">
-  <BreadcrumbSchema items={[{ name: 'Home', url: 'https://aymen.benyedder.top/' }, { name: 'Services', url: 'https://aymen.benyedder.top/services/' }, { name: 'WordPress Development', url: 'https://aymen.benyedder.top/services/wordpress-development/' }]} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
   <ServiceSchema name="WordPress Development" description="Professional WordPress development including custom themes, plugin development, WooCommerce setup, and performance optimization." url="https://aymen.benyedder.top/services/wordpress-development/" serviceTypes={['WordPress Development', 'Custom Theme Development', 'Plugin Development', 'WooCommerce Setup', 'Performance Optimization']} />
 
   <div class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--section-gap)]">
@@ -33,6 +41,22 @@ import ServiceSchema from '@components/seo/ServiceSchema.astro';
         <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] px-[10px] py-[4px] border border-[var(--border)] text-[var(--text-2)]">Backup & Recovery</span>
         <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] px-[10px] py-[4px] border border-[var(--border)] text-[var(--text-2)]">SSL & CDN Setup</span>
       </div>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Who this is for</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">For businesses that want to publish and update their own content without depending on a developer for every change, and for stores that need WooCommerce to be fast and reliable under real traffic. WordPress is a good fit when the product is content- or catalog-driven: marketing sites, blogs, service businesses, and online shops. When the core of the product is custom application logic rather than content, I usually recommend the MERN stack instead, and I will say so before the project starts rather than after.</p>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">How a project is delivered</h2>
+      <ol class="space-y-[var(--spacing-gap-sm)] list-decimal list-inside">
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Audit and hosting</strong> — Review the current site, plugins, and hosting, then set up a clean environment on NGINX with SSL/TLS from the start.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Theme and content model</strong> — Build the custom theme and the content structure, so editors can update pages and posts without touching code.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">WooCommerce and plugins</strong> — Configure the store, payment flow, and any custom functionality the business needs, using focused plugins instead of stacking dozens of general ones.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Performance and security</strong> — Caching, CDN, image optimization, a firewall, and fail2ban, then a round of real-device testing before launch.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Handoff and backups</strong> — An editing walkthrough, documentation, and an automated backup routine so recovery is possible when something goes wrong.</li>
+      </ol>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Care after launch</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">A WordPress site is only as reliable as its maintenance. I can stay on for ongoing updates, security patching, monitoring, and backup verification, or hand the routine to your team with the runbooks to do it safely. Either way, the site is delivered on infrastructure I would be comfortable running myself: hardened Linux, NGINX, valid certificates, and monitoring that notices a problem before a customer reports it.</p>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">Hosting runs on hardened Linux — Ubuntu or Debian — behind NGINX or Apache, with SSL/TLS, fail2ban, and a firewall configured before the first page is published. Backups are automated and test-restored rather than assumed, because an unverified backup is not a recovery plan.</p>
     </div>
 
     <div class="text-center mt-[var(--spacing-gap-lg)]">

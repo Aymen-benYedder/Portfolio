@@ -1,0 +1,27 @@
+---
+export interface Props {
+  items: { name: string; url: string }[];
+}
+
+const { items } = Astro.props;
+---
+<!-- Visible breadcrumb trail. Keep the items array identical to the one passed
+     to BreadcrumbSchema so the rendered trail and the BreadcrumbList JSON-LD
+     never drift apart. The final item is the current page (not a link). -->
+<nav aria-label="Breadcrumb" class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--spacing-gap-md)]">
+  <ol class="flex flex-wrap items-center gap-[6px] list-none p-0 m-0 font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] uppercase tracking-[0.08em]">
+    {items.map((item, i) => {
+      const isLast = i === items.length - 1;
+      return (
+        <li class="flex items-center gap-[6px]">
+          {i > 0 && <span aria-hidden="true" class="text-[var(--text-3)]">/</span>}
+          {isLast ? (
+            <span aria-current="page" class="text-[var(--text-2)]">{item.name}</span>
+          ) : (
+            <a href={item.url} class="text-[var(--accent)] no-underline hover:underline min-h-[24px] inline-flex items-center">{item.name}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

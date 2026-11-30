@@ -1,10 +1,16 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 
 const canonical = 'https://aymen.benyedder.top/hire/';
 const pageTitle = 'Hire a Senior DevOps Engineer — LMIA-Exempt';
 const pageDescription = 'Hire a Senior DevOps Engineer for your Canadian team. Remote, francophone, LMIA-exempt. CI/CD, Docker, GitOps, and production infrastructure automation.';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Hire', url: canonical },
+];
 ---
 
 <BaseLayout
@@ -12,10 +18,8 @@ const pageDescription = 'Hire a Senior DevOps Engineer for your Canadian team. R
   description={pageDescription}
   canonical={canonical}
 >
-  <BreadcrumbSchema items={[
-    { name: 'Home', url: 'https://aymen.benyedder.top/' },
-    { name: 'Hire', url: canonical },
-  ]} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
 
   <!-- JobPosting Schema -->
   <script type="application/ld+json" set:html={JSON.stringify({

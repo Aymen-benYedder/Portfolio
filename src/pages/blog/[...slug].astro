@@ -154,7 +154,7 @@ const postImage = ogImagePath ? (ogImagePath.startsWith('http') ? ogImagePath : 
 
     {post.image && (
       <figure class="mb-[var(--spacing-gap-lg)] border border-[var(--border)]">
-        <img src={post.image.url} alt={post.image.alt} class="w-full h-auto" loading="lazy" decoding="async" />
+        <img src={post.image.url} alt={post.image.alt} width={post.image.width} height={post.image.height} class="w-full h-auto" loading="eager" fetchpriority="high" decoding="async" />
         {post.image.caption && <figcaption class="text-[var(--text-2)] text-[length:var(--text-small)] mt-[var(--spacing-gap-xs)] text-center">{post.image.caption}</figcaption>}
       </figure>
     )}

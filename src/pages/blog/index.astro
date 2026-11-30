@@ -1,9 +1,15 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import BlogFilterIsland from '@components/islands/BlogFilterIsland.tsx';
 import ItemListSchema from '@components/seo/ItemListSchema.astro';
 import { getNormalizedPosts } from '@lib/blog';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Blog', url: 'https://aymen.benyedder.top/blog/' },
+];
 
 const posts = await getNormalizedPosts();
 
@@ -34,13 +40,11 @@ const categories = ['all', ...posts
 
 <BaseLayout
     title="DevOps & AI Engineering Blog"
-  description="In-depth technical articles on DevOps, infrastructure automation, CI/CD, and systems engineering by Aymen Ben Yedder."
+  description="In-depth articles on DevOps, infrastructure automation, CI/CD, Docker, and GitOps, written by Aymen Ben Yedder from production systems work."
   canonical="https://aymen.benyedder.top/blog/"
 >
-  <BreadcrumbSchema items={[
-    { name: 'Home', url: 'https://aymen.benyedder.top/' },
-    { name: 'Blog', url: 'https://aymen.benyedder.top/blog/' },
-  ]} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
   <ItemListSchema posts={posts.map((p, i) => ({ position: i + 1, url: `https://aymen.benyedder.top/blog/${p.slug}/`, name: p.title }))} />
   <link rel="alternate" type="application/rss+xml" title="AYMEN.DEV Technical Blog" href="https://aymen.benyedder.top/rss.xml" slot="head" />
 

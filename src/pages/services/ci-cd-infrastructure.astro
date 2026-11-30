@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import DeployMeta from '@components/ui/DeployMeta.astro';
 import ServiceSchema from '@components/seo/ServiceSchema.astro';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Services', url: 'https://aymen.benyedder.top/services/' },
+  { name: 'Production Server Setup & CI/CD', url: 'https://aymen.benyedder.top/services/ci-cd-infrastructure/' },
+];
 ---
 
 <BaseLayout title="Production Server Setup & CI/CD" description="Secure VPS configuration, NGINX, Docker, automated CI/CD pipelines with GitHub Actions, and production infrastructure automation." canonical="https://aymen.benyedder.top/services/ci-cd-infrastructure/">
-  <BreadcrumbSchema items={[{ name: 'Home', url: 'https://aymen.benyedder.top/' }, { name: 'Services', url: 'https://aymen.benyedder.top/services/' }, { name: 'Production Server Setup & CI/CD', url: 'https://aymen.benyedder.top/services/ci-cd-infrastructure/' }]} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
   <ServiceSchema name="Production Server Setup & CI/CD" description="Secure VPS configuration, NGINX, Docker, automated CI/CD pipelines with GitHub Actions, and production infrastructure automation." url="https://aymen.benyedder.top/services/ci-cd-infrastructure/" serviceTypes={['Secure VPS Configuration', 'CI/CD Pipeline Automation', 'Docker Containerization', 'NGINX Reverse Proxy & SSL', 'Monitoring & Observability']} />
 
   <div class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--section-gap)]">
@@ -40,6 +48,17 @@ import ServiceSchema from '@components/seo/ServiceSchema.astro';
         <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] px-[10px] py-[4px] border border-[var(--border)] text-[var(--text-2)]">Terraform</span>
       </div>
 
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Who this is for</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">For teams running on a VPS or a small cloud footprint who need deployments to be reliable without hiring a full-time platform team. That includes startups that have outgrown manual deploys, agencies that inherit a server nobody documented, and products that need monitoring before their next growth step. If you are already on Kubernetes and only need pipeline tuning, that becomes a smaller, focused engagement. If you are starting from a bare server, the stack is built in the right order so nothing has to be undone later.</p>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">What you get at the end</h2>
+      <ul class="space-y-[var(--spacing-gap-sm)]">
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">A documented server and pipeline</strong> your team can operate without calling me for every change.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Infrastructure in version control</strong>, not configured by hand on a machine that only one person can access.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">A rollback path</strong> for every deployment, so a bad release is a one-step reversal rather than an incident.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Monitoring and alerts</strong> wired to the services that matter, with runbooks for the failures that actually happen.</li>
+      </ul>
+
       <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Process</h2>
       <ol class="space-y-[var(--spacing-gap-sm)] list-decimal list-inside">
         <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Audit</strong> — I review your current infrastructure, deployment process, and security posture.</li>
@@ -47,6 +66,9 @@ import ServiceSchema from '@components/seo/ServiceSchema.astro';
         <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Build</strong> — I configure servers, set up CI/CD, containerize applications, and deploy monitoring.</li>
         <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Handoff</strong> — I train your team and provide documentation for ongoing operations.</li>
       </ol>
+
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Infrastructure as code</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">Where the environment justifies it, infrastructure is defined as code with Terraform, OpenTofu, and Terragrunt, so an environment can be rebuilt from the repository instead of repaired by hand. Configuration changes go through review like application code, secrets stay out of the repository, and the cost of a mistake is a failing plan rather than an outage discovered by users.</p>
     </div>
 
     <div class="text-center mt-[var(--spacing-gap-lg)]">

@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import BentoGrid from '@components/layout/BentoGrid.astro';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Services', url: 'https://aymen.benyedder.top/services/' },
+];
 
 const services = [
   { title: 'Production Server Setup & CI/CD', desc: 'Secure VPS, NGINX, Docker, automated pipelines.', features: ['Secure VPS', 'NGINX & PM2', 'GitHub Actions', 'SSL/TLS'], link: '/services/ci-cd-infrastructure/' },
@@ -10,8 +16,9 @@ const services = [
 ];
 ---
 
-<BaseLayout title="Web Development & DevOps Services" description="DevOps, infrastructure, and web development services by Aymen Ben Yedder — Senior DevOps Engineer." canonical="https://aymen.benyedder.top/services/">
-  <BreadcrumbSchema items={[{ name: 'Home', url: 'https://aymen.benyedder.top/' }, { name: 'Services', url: 'https://aymen.benyedder.top/services/' }]} />
+<BaseLayout title="Web Development & DevOps Services" description="DevOps, infrastructure, and web development services by Aymen Ben Yedder: production servers, CI/CD pipelines, containerization, and full-stack applications." canonical="https://aymen.benyedder.top/services/">
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
 
   <div class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--section-gap)]">
     <div class="section-header mb-[var(--spacing-gap-lg)]">
@@ -32,5 +39,67 @@ const services = [
         </div>
       ))}
     </BentoGrid>
+
+    <section class="mt-[var(--section-gap)]">
+      <div class="terminal-section-header mb-[var(--spacing-gap-lg)]">
+        <span class="label-caps text-[var(--accent)]">Approach</span>
+        <h2 class="font-[family-name:var(--font-mono)] text-[length:var(--heading-sm)] font-bold text-[var(--text-1)]">How I work with teams</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-[var(--spacing-gap-lg)] items-start">
+        <div class="card px-[var(--card-px)] py-[var(--card-py)] space-y-[var(--spacing-gap-md)]">
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[14px] font-bold text-[var(--text-1)]">Assess before building</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Every engagement starts with an audit of what already runs: the servers, the pipeline, the deployment process, and the points where a release can fail. I map the current state before proposing anything, so the work is scoped to real problems rather than a template.</p>
+          </div>
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[14px] font-bold text-[var(--text-1)]">Automate the repeatable work</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Manual deploy steps are where most incidents begin. I replace them with pipeline-driven automation — GitHub Actions for builds and tests, GitOps with ArgoCD or FluxCD for delivery — so a release is a repeatable, reviewable action instead of a checklist someone has to remember.</p>
+          </div>
+        </div>
+        <div class="card px-[var(--card-px)] py-[var(--card-py)] space-y-[var(--spacing-gap-md)]">
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[14px] font-bold text-[var(--text-1)]">Document and hand off</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Infrastructure that only one person understands is a risk. Every engagement ends with runbooks, diagrams, and a handover session so your team can operate and extend what was built. I stay available for follow-up support and incident response when needed.</p>
+          </div>
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[14px] font-bold text-[var(--text-1)]">Work across the stack</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Because the same person can design the application, the site, and the infrastructure underneath it, there are fewer handoff gaps between development and operations. That means faster delivery and fewer "it works locally" surprises.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-[var(--section-gap)]">
+      <div class="terminal-section-header mb-[var(--spacing-gap-lg)]">
+        <span class="label-caps text-[var(--accent)]">Included</span>
+        <h2 class="font-[family-name:var(--font-mono)] text-[length:var(--heading-sm)] font-bold text-[var(--text-1)]">What every engagement includes</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-[var(--border)]">
+        <div class="px-[var(--card-px)] py-[var(--card-py)] bg-[var(--surface)]">
+          <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Version-controlled delivery</h3>
+          <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Every change — server config, pipeline, theme, or application code — lives in Git and ships through a reviewable pipeline. No silent edits on the box, no undocumented configuration.</p>
+        </div>
+        <div class="px-[var(--card-px)] py-[var(--card-py)] bg-[var(--surface)]">
+          <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Security as a default</h3>
+          <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">SSH key-only access, firewall rules, fail2ban, SSL/TLS, and automated backups are treated as baseline, not add-ons. Security is configured into the setup from the first deploy.</p>
+        </div>
+        <div class="px-[var(--card-px)] py-[var(--card-py)] bg-[var(--surface)]">
+          <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Observability after launch</h3>
+          <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Prometheus and Grafana monitoring, uptime checks, and centralized logging so problems surface before customers notice them — with alerts that point to a cause, not just a symptom.</p>
+        </div>
+        <div class="px-[var(--card-px)] py-[var(--card-py)] bg-[var(--surface)]">
+          <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Clear communication</h3>
+          <p class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-xs)] leading-relaxed">Written roadmaps, scoped estimates, and work tracked in ClickUp. You always know what is in progress, what is next, and what it will take — in English, French, or Arabic.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-[var(--section-gap)]">
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[length:var(--heading-sm)] font-bold text-[var(--text-1)]">Who you're working with</h2>
+        <p class="text-[length:var(--text-base)] text-[var(--text-2)] mt-[var(--spacing-gap-sm)] leading-relaxed">I'm Aymen Ben Yedder, a DevOps engineer and project manager based in Medenine, Tunisia. Since 2023 I have handled infrastructure, automation, deployments, and delivery at Alizeth, and before that I worked in technical support and IT operations. I build and operate the systems I'm describing here, which is why these services are scoped around production reality rather than an agency pitch. I work in English, French, and Arabic, and I'm available for remote contracts worldwide.</p>
+        <a href="/#contact" class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] text-[var(--accent)] mt-[var(--spacing-gap-md)] inline-flex items-center gap-[4px] no-underline hover:underline">Start a conversation →</a>
+      </div>
+    </section>
   </div>
 </BaseLayout>

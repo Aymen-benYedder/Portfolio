@@ -8,9 +8,11 @@ function forceDarkMode() {
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
   { label: 'Exp.', href: '/#experience' },
   { label: 'Proj.', href: '/#projects' },
   { label: 'Skills', href: '/#skills' },
+  { label: 'Case Study', href: '/projects/eatorder/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/#contact' },
 ] as const;

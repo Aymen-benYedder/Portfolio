@@ -1,15 +1,19 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import DeployMeta from '@components/ui/DeployMeta.astro';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Projects', url: 'https://aymen.benyedder.top/#projects' },
+  { name: 'Eatorder', url: 'https://aymen.benyedder.top/projects/eatorder/' },
+];
 ---
 
 <BaseLayout title="Eatorder Case Study — Food Ordering Platform" description="Case study: DevOps infrastructure and project management for a food ordering and restaurant management platform handling production-scale deployments." canonical="https://aymen.benyedder.top/projects/eatorder/">
-  <BreadcrumbSchema items={[
-    { name: 'Home', url: 'https://aymen.benyedder.top/' },
-    { name: 'Projects', url: 'https://aymen.benyedder.top/#projects' },
-    { name: 'Eatorder', url: 'https://aymen.benyedder.top/projects/eatorder/' },
-  ]} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
 
   <div class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--section-gap)]">
     <div class="section-header mb-[var(--spacing-gap-lg)]">
@@ -38,6 +42,14 @@ import DeployMeta from '@components/ui/DeployMeta.astro';
         <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] px-[10px] py-[4px] border border-[var(--border)] text-[var(--text-2)]">Node.js</span>
       </div>
 
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">What I delivered</h2>
+      <ul class="space-y-[var(--spacing-gap-sm)]">
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Infrastructure architecture</strong> — Designed the server, container, and network layout that the platform runs on, with room to scale as more restaurants joined.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">CI/CD pipeline design</strong> — Built the GitHub Actions pipeline that builds and deploys each service, replacing manual release steps with a repeatable process.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Deployment automation</strong> — Containerized the application with Docker and Docker Compose so releases behaved the same on every environment.</li>
+        <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Project delivery</strong> — Ran the delivery timeline, coordinated the work, and tracked progress so features shipped in a predictable order.</li>
+      </ul>
+
       <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Key Outcomes</h2>
       <ul class="space-y-[var(--spacing-gap-sm)]">
         <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Zero-downtime deployments</strong> — Automated CI/CD pipeline with GitHub Actions and Docker Compose eliminated manual deployment errors.</li>
@@ -46,8 +58,11 @@ import DeployMeta from '@components/ui/DeployMeta.astro';
         <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Security hardening</strong> — SSL/TLS termination, firewall configuration, automated backup strategy, and fail2ban protection.</li>
       </ul>
 
+      <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Delivery approach</h2>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">The work followed the same order I use on every infrastructure engagement: understand how the platform is actually used, design the deployment around that reality, then automate and document it. Orders and menus are the two paths that cannot break during service hours, so the pipeline, monitoring, and rollback path were built around those paths first. Configuration lives in version control, releases go through the pipeline rather than the server, and the monitoring stack watches the application and the host together.</p>
+
       <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)]">Impact</h2>
-      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">The platform reliably serves restaurants across France with consistent uptime. The automated CI/CD pipeline reduced deployment time by approximately 65%, and the monitoring infrastructure provides early warning of potential issues before they impact customers.</p>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">The platform reliably serves restaurants across France with consistent uptime. The automated CI/CD pipeline reduced deployment time by approximately 65%, and the monitoring infrastructure provides early warning of potential issues before they impact customers. PostgreSQL holds the transactional order data, while the Prometheus and Grafana stack watches both the application containers and the host they run on, so a problem in either layer is visible before a restaurant reports it.</p>
     </div>
 
     <div class="text-center mt-[var(--spacing-gap-lg)]">
