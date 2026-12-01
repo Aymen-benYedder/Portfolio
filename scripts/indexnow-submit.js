@@ -14,9 +14,9 @@ import fs from 'fs';
 import path from 'path';
 import readline from 'readline';
 
-const INDEX_NOW_KEY = process.env.INDEX_NOW_KEY || 'a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6';
+const INDEX_NOW_KEY = process.env.INDEX_NOW_KEY || 'b599e30f59f541c1ad416287a5b09ce3';
 const DOMAIN = 'aymen.benyedder.top';
-const KEY_LOCATION = `https://${DOMAIN}/a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6.txt`;
+const KEY_LOCATION = `https://${DOMAIN}/b599e30f59f541c1ad416287a5b09ce3.txt`;
 
 /**
  * Submit URLs to IndexNow
