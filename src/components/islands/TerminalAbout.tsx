@@ -1,16 +1,16 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 const FULL_TEXT = [
-  'I am Aymen ben Yedder, a DevOps Engineer and Web Systems Architect based in Medenine, Tunisia.',
+  'I am Aymen ben Yedder, a Full-Stack Developer and DevOps Engineer based in Medenine, Tunisia.',
   '',
-  'Over the past 8 years I have designed and operated production infrastructure for food delivery platforms, safety management systems, and on-demand service applications — environments where downtime is expensive and reliability is non-negotiable.',
+  'I have 7+ years in IT, the last 4+ building React and Node.js products for restaurant technology — environments where downtime is expensive and reliability is non-negotiable.',
   '',
-  'My core stack includes Docker, NGINX, GitHub Actions, ArgoCD, FluxCD, Prometheus, and Grafana for infrastructure, and React, Node.js, MongoDB, and PostgreSQL for full-stack development. I write about CI/CD patterns and practical DevOps for startups on my technical blog.',
+  'My core stack includes React, Node.js, Docker, NGINX, GitHub Actions, Prometheus, and Grafana, with PostgreSQL and MongoDB for data. I build the application and the platform it runs on: real-time dashboards, integrations, CI/CD, and monitoring.',
   '',
-  'Currently at Alizeth as DevOps Engineer & Project Manager, leading infrastructure automation and delivery pipelines. Available for freelance consulting and remote contract work in 2026.',
+  'At Alizeth Digital as DevOps Engineer & Full-Stack Developer, I build and operate production systems for restaurant platforms. Available for freelance consulting and remote contract work in 2026.',
 ];
 
-const PREVIEW_TEXT = 'I am Aymen ben Yedder, a DevOps Engineer and Web Systems Architect based in Medenine, Tunisia.';
+const PREVIEW_TEXT = 'I am Aymen ben Yedder, a Full-Stack Developer and DevOps Engineer based in Medenine, Tunisia.';
 
 interface TerminalAboutProps {
   typingSpeed?: number;

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
+import FAQPageSchema from '@components/seo/FAQPageSchema.astro';
+
+const canonical = 'https://aymen.benyedder.top/c16-francophone-mobility/';
+const pageTitle = 'C-16 Francophone Mobility: Hiring a Francophone Engineer';
+const pageDescription =
+  'How Canadian employers outside Quebec hire a French-speaking engineer without an LMIA under Francophone Mobility (C16) — steps, fees and official sources.';
+
+const breadcrumbItems = [
+  { name: 'Home', url: 'https://aymen.benyedder.top/' },
+  { name: 'Hire', url: 'https://aymen.benyedder.top/hire/' },
+  { name: 'C-16 Francophone Mobility', url: canonical },
+];
+
+// The three official IRCC pages this explainer is built from. Every program
+// fact below traces to one of them; no other source is used.
+const sources = [
+  {
+    name: 'IRCC — How to hire a French-speaking or bilingual foreign worker',
+    url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/french-speaking-bilingual-workers-outside-quebec/hire.html',
+    note: 'Employer steps, code C16, $230 compliance fee, 7-digit offer number — page dated 28 April 2026',
+  },
+  {
+    name: 'IRCC — Francophone Mobility work permit: check if you can apply',
+    url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility/eligibility.html',
+    note: 'Outside Quebec, NCLC 5 speaking and listening, any TEER except primary agriculture TEER 4–5 — page dated 20 April 2026',
+  },
+  {
+    name: 'IRCC — Francophone Mobility work permit',
+    url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility.html',
+    note: 'Program status "Open" and the $155 work permit fee — page dated 5 March 2026',
+  },
+];
+
+// Rendered visible AND emitted as FAQPage JSON-LD — keep both in one place so
+// the schema can never drift from the on-page answers.
+const faqs = [
+  {
+    question: 'Do we need a Labour Market Impact Assessment to hire under C-16?',
+    answer:
+      'No. Francophone Mobility is an LMIA exemption. IRCC tells employers to submit the offer of employment through the Employer Portal using LMIA exemption code C16 for Mobilité Francophone, which means there is no LMIA application and no LMIA recruitment or advertising campaign.',
+  },
+  {
+    question: 'Can we use this for a role based in Quebec?',
+    answer:
+      'No. The worker must live and work in one of the nine Canadian provinces or three territories outside Quebec. A Quebec-based role does not qualify for this exemption.',
+  },
+  {
+    question: 'What French level does the candidate need?',
+    answer:
+      'Intermediate speaking and listening in French, equivalent to NCLC level 5 or higher. The candidate must be able to prove it to IRCC. Reading and writing do not need to be proven for this exemption.',
+  },
+  {
+    question: 'What does it cost?',
+    answer:
+      'The employer pays a $230 employer compliance fee when submitting the offer of employment. The worker pays the work permit fee, which IRCC lists as $155 on the Francophone Mobility program page. Confirm both amounts on the IRCC pages before filing, because fees change.',
+  },
+  {
+    question: 'How long does the whole process take?',
+    answer:
+      'There is no LMIA processing step, but the work permit is still assessed by IRCC, so the timeline is IRCC\'s work permit processing time for the applicant\'s country of residence. Check IRCC\'s published processing times rather than relying on a figure quoted on a page like this one.',
+  },
+  {
+    question: 'Does the work permit lead to permanent residence?',
+    answer:
+      'Not automatically. Francophone Mobility is a temporary work permit. Permanent residence is a separate application with its own eligibility criteria.',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonical={canonical}>
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <Breadcrumbs items={breadcrumbItems} />
+  <FAQPageSchema items={faqs} url={canonical.replace(/\/$/, '')} />
+
+  <div class="max-w-[var(--container-max)] mx-auto px-[var(--section-px)] pt-[var(--section-gap)]">
+    <div class="section-header mb-[var(--spacing-gap-lg)]">
+      <span class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.10em] text-[var(--accent)]">Canada Hiring</span>
+      <h1 class="font-[family-name:var(--font-mono)] text-[length:var(--heading-md)] max-md:text-[length:var(--heading-sm)] font-bold text-[var(--text-1)] mt-[var(--spacing-gap-xs)]">Hiring a Francophone engineer from abroad — the C-16 LMIA exemption, explained</h1>
+      <p class="text-[length:var(--text-base)] text-[var(--text-2)] mt-[var(--spacing-gap-sm)]">If you are hiring outside Quebec and the role needs a developer who works in French, Francophone Mobility takes the LMIA out of the process. This page explains what the C-16 exemption actually is, the steps you take as the employer, and what hiring Aymen ben Yedder this way would involve. Every program claim comes from IRCC, and the source pages are linked at the bottom.</p>
+    </div>
+
+    <div class="space-y-[var(--spacing-gap-lg)]">
+
+      <!-- Direct answer -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]" style="border-left: 2px solid var(--accent);">
+        <h2 class="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] font-bold text-[var(--accent)] uppercase tracking-[0.06em] mb-[var(--spacing-gap-xs)]">The short version</h2>
+        <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">Francophone Mobility — LMIA exemption code <strong class="text-[var(--text-1)]">C16</strong> — lets an employer outside Quebec hire a French-speaking worker without an LMIA. You submit the job offer in the IRCC Employer Portal under code C16, pay the <strong class="text-[var(--text-1)]">$230 employer compliance fee</strong>, and give the candidate the 7-digit offer number and the signed offer. The candidate then applies for the work permit and pays the <strong class="text-[var(--text-1)]">$155 work permit fee</strong>. There is no LMIA application and no LMIA advertising campaign, but both sides still file with IRCC and both sides pay a fee.</p>
+      </div>
+
+      <!-- What C-16 is -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">What C-16 is</h2>
+        <div class="space-y-[var(--spacing-gap-sm)]">
+          <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">Francophone Mobility is a work permit category that lets a Canadian employer hire a French-speaking or bilingual worker <strong class="text-[var(--text-1)]">without a labour market impact assessment (LMIA)</strong>. IRCC lists the program as <strong class="text-[var(--text-1)]">Open</strong>, and it requires the worker to be destined to live and work outside Quebec.</p>
+          <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">"C16" is not a separate visa and not a separate application for you. It is the <strong class="text-[var(--text-1)]">LMIA exemption code</strong> you enter in the Employer Portal when you submit the offer of employment, under the French name <em>Mobilité Francophone</em>. The worker still needs a work permit, and that permit is tied to the offer you submit.</p>
+          <ul class="space-y-[var(--spacing-gap-xs)] mt-[var(--spacing-gap-xs)]">
+            <li class="text-[length:var(--text-small)] text-[var(--text-2)] flex items-start gap-[8px]"><span class="text-[var(--accent)] mt-[2px]" aria-hidden="true">→</span><span>Valid for a job located in one of the <strong class="text-[var(--text-1)]">nine provinces or three territories outside Quebec</strong>.</span></li>
+            <li class="text-[length:var(--text-small)] text-[var(--text-2)] flex items-start gap-[8px]"><span class="text-[var(--accent)] mt-[2px]" aria-hidden="true">→</span><span>Covers job offers in <strong class="text-[var(--text-1)]">any NOC TEER category</strong>, except primary agriculture occupations under TEER 4 and 5.</span></li>
+            <li class="text-[length:var(--text-small)] text-[var(--text-2)] flex items-start gap-[8px]"><span class="text-[var(--accent)] mt-[2px]" aria-hidden="true">→</span><span>Requires the candidate to prove <strong class="text-[var(--text-1)]">intermediate French speaking and listening</strong> — NCLC 5 or higher.</span></li>
+            <li class="text-[length:var(--text-small)] text-[var(--text-2)] flex items-start gap-[8px]"><span class="text-[var(--accent)] mt-[2px]" aria-hidden="true">→</span><span>Produces a <strong class="text-[var(--text-1)]">temporary</strong> work permit. It is not a permanent residence pathway.</span></li>
+          </ul>
+          <p class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] text-[var(--text-3)]">Source: IRCC — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Francophone Mobility work permit</a> and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility/eligibility.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">eligibility</a>.</p>
+        </div>
+      </div>
+
+      <!-- What you skip / what you still do -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">Why it is simpler than an LMIA — and what it is not</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-[var(--spacing-gap-md)]">
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.06em] text-[var(--accent)] uppercase mb-[var(--spacing-gap-xs)]">What you skip</h3>
+            <ul class="space-y-[var(--spacing-gap-xs)]">
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">The LMIA application itself.</li>
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">The LMIA recruitment and advertising campaign used to test the labour market.</li>
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">Waiting on an LMIA decision before the worker can apply.</li>
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">The LMIA fee — there is no LMIA, so none applies.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.06em] text-[var(--text-1)] uppercase mb-[var(--spacing-gap-xs)]">What you still do</h3>
+            <ul class="space-y-[var(--spacing-gap-xs)]">
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">Create or sign in to an Employer Portal account and submit the offer of employment under code C16.</li>
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">Pay the <strong class="text-[var(--text-1)]">$230 employer compliance fee</strong>.</li>
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">Give the candidate the 7-digit offer number and the signed offer of employment.</li>
+              <li class="text-[length:var(--text-small)] text-[var(--text-2)]">The worker then applies for the work permit and pays the <strong class="text-[var(--text-1)]">$155</strong> work permit fee.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed mt-[var(--spacing-gap-md)]">Skipping the LMIA removes one application and one queue. It does not make the hire automatic: the offer has to be filed correctly in the Employer Portal, the fee has to be paid, and the worker's permit is still an application that IRCC assesses and can refuse. Approval is IRCC's decision, not the employer's.</p>
+        <p class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] text-[var(--text-3)] mt-[var(--spacing-gap-sm)]">Source: IRCC — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/french-speaking-bilingual-workers-outside-quebec/hire.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">How to hire</a>.</p>
+      </div>
+
+      <!-- Steps -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">The employer's steps, in order</h2>
+        <ol class="space-y-[var(--spacing-gap-sm)] list-decimal list-inside">
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Confirm the work location is outside Quebec.</strong> The role has to be in one of the nine provinces or three territories outside Quebec. If the position sits in Quebec, this exemption does not apply to it.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Confirm the candidate's French level.</strong> They need intermediate speaking and listening — NCLC 5 or higher — and they must be able to prove it to IRCC.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Classify the job.</strong> Find the NOC code and TEER for the role. Any TEER qualifies except primary agriculture occupations under TEER 4 and 5.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Submit the offer in the Employer Portal.</strong> Sign in to an existing account or create one, then submit the offer of employment using LMIA exemption code C16 for Mobilité Francophone.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Pay the employer compliance fee.</strong> $230.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Hand over the offer number.</strong> IRCC issues a 7-digit offer of employment number. The candidate needs it, along with the signed offer of employment, to apply.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">The candidate applies for the work permit.</strong> Through IRCC's Francophone Mobility stream, paying the $155 work permit fee.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">Start work once the permit is approved.</strong> The permit is tied to the offer you submitted, so the role, the location, and the employer on the permit have to match what you filed.</li>
+        </ol>
+        <p class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] text-[var(--text-3)] mt-[var(--spacing-gap-sm)]">Source: IRCC — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/french-speaking-bilingual-workers-outside-quebec/hire.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">How to hire</a> and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility/eligibility.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">eligibility</a>.</p>
+      </div>
+
+      <!-- Requirements -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">Requirements to check before you make the offer</h2>
+        <div class="space-y-[var(--spacing-gap-sm)]">
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.06em] text-[var(--accent)] uppercase mb-[4px]">Location</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)]">The worker must live and work in one of the nine Canadian provinces or three territories <strong class="text-[var(--text-1)]">outside Quebec</strong>. Quebec employers cannot use this exemption.</p>
+          </div>
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.06em] text-[var(--accent)] uppercase mb-[4px]">Language</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)]">Intermediate French speaking and listening — <strong class="text-[var(--text-1)]">NCLC 5 or higher</strong> — which the candidate must be able to prove. Reading and writing in French do not need to be proven for this exemption.</p>
+          </div>
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.06em] text-[var(--accent)] uppercase mb-[4px]">Occupation</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)]">Any NOC TEER category, except primary agriculture occupations under TEER 4 and 5. Confirm the code for your specific job title rather than guessing — a software role is normally classified as a professional occupation, but the NOC entry is what counts.</p>
+          </div>
+          <div>
+            <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.06em] text-[var(--accent)] uppercase mb-[4px]">Worker eligibility</h3>
+            <p class="text-[length:var(--text-small)] text-[var(--text-2)]">The candidate must also meet IRCC's general eligibility requirements for a work permit. The permit is assessed separately from your offer, and a compliant offer does not guarantee that the permit is issued.</p>
+          </div>
+        </div>
+        <p class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] text-[var(--text-3)] mt-[var(--spacing-gap-sm)]">Source: IRCC — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility/eligibility.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Francophone Mobility eligibility</a>.</p>
+      </div>
+
+      <!-- Why Aymen fits -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">Why this fits Aymen ben Yedder</h2>
+        <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed">This is the part where a hiring page usually starts overselling. Here is what is actually on his CV, and how it maps to the requirements above.</p>
+        <ul class="space-y-[var(--spacing-gap-sm)] mt-[var(--spacing-gap-md)]">
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">French that is actually used at work.</strong> He is fluent in French, with advanced English and native Arabic. For a C16 role the officer looks at French speaking and listening, so that is the language that matters here. The NCLC level itself has to be proven to IRCC with evidence it accepts; fluency on a CV is not proof.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-sm)]"><strong class="text-[var(--text-1)]">7+ years in IT, 4+ of them in restaurant technology.</strong> Full-Stack Developer and DevOps Engineer: React and Node.js products, real-time sales dashboards for 150+ restaurant locations, Stripe Connect and Uber Direct integrations, Docker deployments, CI/CD, monitoring.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-sm)]"><strong class="text-[var(--text-1)]">He has owned delivery, not just tickets.</strong> As Technical Lead at DevCom he wrote the technical specs for a food ordering platform and directed teams of four to five developers at a time. That is the difference between a developer you supervise closely and one you can leave with a product area.</li>
+          <li class="text-[length:var(--text-small)] text-[var(--text-2)] mt-[var(--spacing-gap-sm)]"><strong class="text-[var(--text-1)]">Time zone that overlaps a Canadian working day.</strong> He is based in Tunisia, UTC+1 — five to six hours ahead of Eastern Time depending on daylight saving. A standard Tunisian workday lands on the Canadian morning, and starting later shifts that overlap into the Canadian afternoon. It is an overlap to schedule around, not a same-timezone team.</li>
+        </ul>
+        <div class="mt-[var(--spacing-gap-md)] p-[var(--spacing-gap-sm)] border-l-2 border-[var(--border-hi)]">
+          <p class="text-[length:var(--text-small)] text-[var(--text-2)]"><strong class="text-[var(--text-1)]">One distinction worth making early.</strong> C-16 is for work performed in Canada, with a permit tied to your offer. If what you need is remote contract capacity from abroad, no immigration stream is involved at all — that is a vendor relationship, described on the <a href="/hire/" class="text-[var(--accent)] hover:underline">hire page</a>. Decide which of the two you are hiring for before you start, because the two arrangements are not interchangeable.</p>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">FAQ</h2>
+        <div class="space-y-[var(--spacing-gap-md)]">
+          {faqs.map((faq) => (
+            <div>
+              <h3 class="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] font-bold text-[var(--text-1)]">{faq.question}</h3>
+              <p class="text-[length:var(--text-small)] text-[var(--text-2)] leading-relaxed mt-[6px]">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Sources -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-xs)]">Sources</h2>
+        <p class="text-[length:var(--text-small)] text-[var(--text-2)] mb-[var(--spacing-gap-sm)]">Every program fact on this page was checked against these IRCC pages on 8 December 2026. No other source is used for the immigration rules below.</p>
+        <ul class="space-y-[var(--spacing-gap-xs)]">
+          {sources.map((source) => (
+            <li class="text-[length:var(--text-small)] text-[var(--text-2)]">
+              <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">{source.name}</a>
+              <span class="text-[var(--text-3)]"> — {source.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="card px-[var(--card-px)] py-[var(--card-py)]">
+        <h2 class="font-[family-name:var(--font-mono)] text-[14px] max-md:text-[length:var(--text-small)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-xs)]">Disclaimer</h2>
+        <p class="text-[length:var(--text-small)] text-[var(--text-2)] leading-relaxed">This is general information, not legal or immigration advice. Requirements and fees change — verify with IRCC or a licensed immigration consultant. The amounts quoted here are the figures IRCC published on the pages linked above, and they should be re-checked at the time you file. Nothing on this page is an assurance that a work permit will be approved; that decision belongs to IRCC.</p>
+      </div>
+
+      <!-- CTA -->
+      <div class="card glass-panel terminal-corner px-[var(--card-px)] py-[var(--card-py)] text-center">
+        <h2 class="font-[family-name:var(--font-mono)] text-[length:var(--heading-sm)] font-bold text-[var(--text-1)] mb-[var(--spacing-gap-sm)]">Want to take this further?</h2>
+        <p class="text-[length:var(--text-base)] text-[var(--text-2)] leading-relaxed max-w-2xl mx-auto mb-[var(--spacing-gap-md)]">If you are hiring outside Quebec and the role is a fit, the next step is a conversation about the position, the NOC code, and the offer. The Canadian CV is below, and the hire page covers what he actually delivers.</p>
+        <div class="flex flex-wrap items-center justify-center gap-[var(--spacing-gap-sm)]">
+          <a href="/#contact" class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.1em] px-[24px] py-[12px] bg-[var(--accent)] text-[var(--void)] no-underline inline-flex items-center gap-[8px] justify-center min-h-[44px] uppercase hover:bg-transparent hover:text-[var(--accent)] hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all duration-200 border border-[var(--accent)] hover-lift">[ Get in touch ]</a>
+          <a href="/hire/" class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.1em] px-[24px] py-[12px] text-[var(--accent)] no-underline inline-flex items-center justify-center min-h-[44px] uppercase border border-[var(--border)] hover:border-[var(--accent)] transition-all duration-200">[ Hire page ]</a>
+          <a href="/assets/aymen_ben_yedder_resume_ca.pdf" class="font-[family-name:var(--font-mono)] text-[length:var(--text-2xs)] font-bold tracking-[0.1em] px-[24px] py-[12px] text-[var(--accent)] no-underline inline-flex items-center justify-center min-h-[44px] uppercase border border-[var(--border)] hover:border-[var(--accent)] transition-all duration-200" download>Canadian CV (PDF)</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .glass-panel { background: rgba(16, 185, 129, 0.03); border: 1px solid rgba(16, 185, 129, 0.12); }
+  .terminal-corner { position: relative; }
+  ol li::marker { color: var(--accent); font-family: var(--font-mono); font-weight: bold; }
+</style>

@@ -86,21 +86,21 @@ const heroNameChars = HERO_NAME.split('').map((c) => (c === ' ' ? '\u00A0' : c))
     <div class="w-full max-w-[600px]">
       <h1 id="hero-heading" class="m-0 w-full">
         <!-- Visible text for crawlers + screen readers -->
-        <span class="sr-only">Aymen ben Yedder — DevOps &amp; Cloud Infrastructure Engineer</span>
+        <span class="sr-only">Aymen ben Yedder — Full-Stack Developer &amp; DevOps Engineer</span>
         <!-- Server-side rendered letter spans (graceful degradation: visible if JS fails) -->
         <span aria-hidden="true" class="hero-name font-[family-name:var(--font-mono)] text-[length:var(--heading-lg)] font-bold text-[var(--accent)] leading-tight">
           {heroNameChars.map((c) => <span class="letter">{c}</span>)}
         </span>
         <span class="role block font-[family-name:var(--font-mono)] text-[clamp(0.75rem,1.2vw,0.9rem)] text-[var(--accent)] font-semibold tracking-wide mt-[var(--spacing-gap-xs)]">
-          DevOps &amp; Cloud Infrastructure Engineer
+          Full-Stack Developer &amp; DevOps Engineer
         </span>
       </h1>
     </div>
 
     <!-- ===== Tagline with terminal scan + cursor ===== -->
     <p class="terminal-tagline font-[family-name:var(--font-mono)] text-[clamp(0.875rem,1.5vw,1.125rem)] text-[var(--text-2)] leading-relaxed mt-[var(--spacing-gap-xl)] max-w-2xl">
-      <span class="text-[var(--accent)] font-semibold">DevOps Engineer</span> &amp; Web Systems Architect. 
-      Building CI/CD pipelines, Docker infrastructure, and MERN applications for startups that can't afford downtime.
+      <span class="text-[var(--accent)] font-semibold">Full-Stack Developer</span> &amp; DevOps Engineer.
+      Building React and Node.js products, CI/CD pipelines, and Docker infrastructure for teams that can't afford downtime.
       <span class="terminal-cursor" aria-hidden="true"></span>
     </p>
 
