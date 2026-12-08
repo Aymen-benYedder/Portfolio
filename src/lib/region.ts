@@ -1,9 +1,13 @@
-export type Region = 'ca' | 'tn';
+export type Region = 'intl' | 'tn';
 
 const REGION_ENDPOINT = '/api/region';
 const STORAGE_KEY = 'region';
 
-/** UI-facing aliases for the North-American ("international") profile. */
+/**
+ * UI-facing aliases for the international profile. `ca` is kept as an input
+ * alias so a sessionStorage/URL value written by the previous build still
+ * normalizes to 'intl'.
+ */
 const INTERNATIONAL_ALIASES = new Set(['ca', 'intl', 'international']);
 /** UI-facing aliases for the Tunisian profile. */
 const TUNISIA_ALIASES = new Set(['tn', 'tunisia']);
@@ -17,11 +21,11 @@ const TUNISIA_ALIASES = new Set(['tn', 'tunisia']);
 type RegionCache = { __regionPromise?: Promise<Region> };
 const cache = globalThis as RegionCache;
 
-/** Accepts `ca`/`intl`/`international` => 'ca', `tn`/`tunisia` => 'tn'. */
+/** Accepts `ca`/`intl`/`international` => 'intl', `tn`/`tunisia` => 'tn'. */
 function normalizeRegion(value: string | null | undefined): Region | null {
   if (!value) return null;
   const normalized = value.trim().toLowerCase();
-  if (INTERNATIONAL_ALIASES.has(normalized)) return 'ca';
+  if (INTERNATIONAL_ALIASES.has(normalized)) return 'intl';
   if (TUNISIA_ALIASES.has(normalized)) return 'tn';
   return null;
 }
@@ -68,14 +72,15 @@ async function resolveRegion(): Promise<Region> {
   if (stored) return stored;
 
   try {
-    // Priority 3: edge-detected country. Fail safe to Tunisia. Deliberately
-    // not persisted — IP detection re-runs on a fresh session.
+    // Priority 3: edge-detected country. Fail safe to the international
+    // profile (the broader audience). Deliberately not persisted — IP
+    // detection re-runs on a fresh session.
     const response = await fetch(REGION_ENDPOINT, { cache: 'no-store' });
-    if (!response.ok) return 'tn';
+    if (!response.ok) return 'intl';
     const data: { region?: unknown } = await response.json();
-    return data.region === 'ca' ? 'ca' : 'tn';
+    return data.region === 'tn' ? 'tn' : 'intl';
   } catch {
-    return 'tn';
+    return 'intl';
   }
 }
 

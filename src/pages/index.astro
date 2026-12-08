@@ -575,9 +575,9 @@ article.card:hover .language-flag { opacity: 1; transform: scale(1.15); }
   import { getRegion } from '../lib/region';
 
   // Region-specific contact links. Markup renders the Tunisian profile; the
-  // North-American profile is applied after the edge lookup resolves.
+  // international profile is applied after the edge lookup resolves.
   getRegion().then((region) => {
-    if (region !== 'ca') return;
+    if (region !== 'intl') return;
 
     // WhatsApp stays visible for both profiles (same Tunisian number).
 

@@ -29,7 +29,7 @@ export default function CommandPalette() {
   useEffect(() => {
     let active = true;
     getRegion().then((region) => {
-      if (active && region === 'ca') setResumeHref(RESUME_HREF_CA);
+      if (active && region === 'intl') setResumeHref(RESUME_HREF_CA);
     });
     return () => { active = false; };
   }, []);

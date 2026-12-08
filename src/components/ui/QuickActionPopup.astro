@@ -194,7 +194,7 @@ const { open = true } = Astro.props;
 
   // Region-specific links. Markup renders the Tunisian profile by default.
   getRegion().then((region) => {
-    if (region !== 'ca') return;
+    if (region !== 'intl') return;
 
     phoneNumber = '+15873177077';
 
