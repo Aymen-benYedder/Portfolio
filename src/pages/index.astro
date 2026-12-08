@@ -579,15 +579,9 @@ article.card:hover .language-flag { opacity: 1; transform: scale(1.15); }
   getRegion().then((region) => {
     if (region !== 'ca') return;
 
-    // Hide WhatsApp for North American visitors (inline style keeps it out of
-    // the layout and the tab order).
-    const waEl = document.getElementById('contact-whatsapp');
-    if (waEl) {
-      waEl.hidden = true;
-      waEl.style.display = 'none';
-    }
+    // WhatsApp stays visible for both profiles (same Tunisian number).
 
-    // Switch phone to Canadian number
+    // Switch phone to the international number
     const phoneEl = document.getElementById('contact-phone');
     if (phoneEl) {
       phoneEl.href = 'tel:+15873177077';
@@ -595,13 +589,13 @@ article.card:hover .language-flag { opacity: 1; transform: scale(1.15); }
       if (spans[1]) spans[1].textContent = '+1 587 317 7077';
     }
 
-    // Switch CV to Canadian version
+    // Switch CV to the international version
     const cvEl = document.getElementById('contact-cv');
     if (cvEl) {
       cvEl.href = '/assets/aymen_ben_yedder_resume_ca.pdf';
       cvEl.download = 'aymen_ben_yedder_resume_ca.pdf';
       const cvSpans = cvEl.getElementsByTagName('span');
-      if (cvSpans[1]) cvSpans[1].textContent = 'Canadian CV';
+      if (cvSpans[1]) cvSpans[1].textContent = 'International CV';
     }
   });
 </script>

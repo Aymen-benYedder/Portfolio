@@ -159,8 +159,6 @@ const { open = true } = Astro.props;
 
   let phoneNumber = '+21620709765';
   const waNumber = '21620709765';
-  let cvHref = '/assets/Aymen_ben_Yedder_resumeTN.pdf';
-  let cvDownloadName = 'Aymen_ben_Yedder_resumeTN.pdf';
 
   // Helpers are defined before any early return — the markup's inline handlers
   // call them, and the desktop path returns before the rest of this script.
@@ -188,14 +186,10 @@ const { open = true } = Astro.props;
     }
   };
 
+  // The anchor's own href/download attributes perform the single download; this
+  // handler must not preventDefault or synthesize a second click.
   window.quickActionDownload = function () {
     window.quickActionClose();
-    const link = document.createElement('a');
-    link.href = cvHref;
-    link.download = cvDownloadName;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
   };
 
   // Region-specific links. Markup renders the Tunisian profile by default.
@@ -203,24 +197,16 @@ const { open = true } = Astro.props;
     if (region !== 'ca') return;
 
     phoneNumber = '+15873177077';
-    cvHref = '/assets/aymen_ben_yedder_resume_ca.pdf';
-    cvDownloadName = 'aymen_ben_yedder_resume_ca.pdf';
 
     const phoneEl = document.getElementById('phone-call');
     if (phoneEl) phoneEl.href = 'tel:' + phoneNumber;
 
-    // Hide WhatsApp for North American visitors (inline style also removes it
-    // from the tab order).
-    const waEl = document.getElementById('whatsapp-call');
-    if (waEl) {
-      waEl.hidden = true;
-      waEl.style.display = 'none';
-    }
+    // WhatsApp stays visible for both profiles (same Tunisian number).
 
     const cvEl = document.getElementById('download-cv');
     if (cvEl) {
-      cvEl.href = cvHref;
-      cvEl.download = cvDownloadName;
+      cvEl.href = '/assets/aymen_ben_yedder_resume_ca.pdf';
+      cvEl.download = 'aymen_ben_yedder_resume_ca.pdf';
     }
   });
 
