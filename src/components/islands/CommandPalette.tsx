@@ -1,4 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { getRegion } from '../../lib/region';
+
+const RESUME_HREF_TN = '/assets/Aymen_ben_Yedder_resumeTN.pdf';
+const RESUME_HREF_CA = '/assets/aymen_ben_yedder_resume_ca.pdf';
 
 interface Command {
   id: string;
@@ -12,14 +16,23 @@ const commands: Command[] = [
   { id: 'blog', label: 'Blog', href: '/blog/', icon: '✎' },
   { id: 'services', label: 'Services', href: '/services/', icon: '⚙' },
   { id: 'contact', label: 'Contact', href: '/#contact', icon: '✉' },
-  { id: 'resume', label: 'Download Resume', href: '/assets/resume.pdf', icon: '↓' },
+  { id: 'resume', label: 'Download Resume', href: RESUME_HREF_TN, icon: '↓' },
 ];
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [resumeHref, setResumeHref] = useState(RESUME_HREF_TN);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    getRegion().then((region) => {
+      if (active && region === 'ca') setResumeHref(RESUME_HREF_CA);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -41,7 +54,8 @@ export default function CommandPalette() {
     }
   }, [open]);
 
-  const filtered = commands.filter(c => c.label.toLowerCase().includes(query.toLowerCase()));
+  const items = commands.map(c => (c.id === 'resume' ? { ...c, href: resumeHref } : c));
+  const filtered = items.filter(c => c.label.toLowerCase().includes(query.toLowerCase()));
   const showCommands = query.length === 0 || filtered.length > 0;
 
   const navigate = (href: string) => {

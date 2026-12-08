@@ -120,7 +120,7 @@ const { open = true } = Astro.props;
           </button>
           <a
             id="download-cv"
-            href="/assets/aymen_ben_yedder_resume.pdf"
+            href="/assets/Aymen_ben_Yedder_resumeTN.pdf"
             download
             class="card glass-hover flex flex-col items-center justify-center gap-[var(--spacing-gap-xs)] px-[var(--spacing-gap-sm)] py-[var(--spacing-gap-md)] min-h-[64px] no-underline hover-lift transition-all duration-200 border border-[var(--border)] text-center cursor-pointer"
             onclick="quickActionDownload()"
@@ -154,140 +154,93 @@ const { open = true } = Astro.props;
   </div>
 )}
 
-<script data-cfasync="false">
-  (function() {
-    console.log('[QuickActionPopup] ============ SCRIPT START ============');
+<script>
+  import { getRegion } from '../../lib/region';
 
-    // ── REGION DETECTION ──
-    // North America = IANA timezone starts with America/
-    var isNorthAmerica = false;
-    var phoneNumber = '+21620709765';
-    var waNumber = '21620709765';
-    var cvHref = '/assets/Aymen_ben_Yedder_resumeTN.pdf';
-    var cvDownloadName = 'Aymen_ben_Yedder_resumeTN.pdf';
+  let phoneNumber = '+21620709765';
+  const waNumber = '21620709765';
+  let cvHref = '/assets/Aymen_ben_Yedder_resumeTN.pdf';
+  let cvDownloadName = 'Aymen_ben_Yedder_resumeTN.pdf';
 
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz && tz.startsWith('America/')) {
-        isNorthAmerica = true;
-        phoneNumber = '+15873177077';
-        cvHref = '/assets/aymen_ben_yedder_resume_ca.pdf';
-        cvDownloadName = 'aymen_ben_yedder_resume_ca.pdf';
-      }
-    } catch(e) {}
+  // Helpers are defined before any early return — the markup's inline handlers
+  // call them, and the desktop path returns before the rest of this script.
+  window.quickActionClose = function () {
+    const popup = document.getElementById('quick-action-popup');
+    if (popup) popup.style.display = 'none';
+  };
 
-    // Apply region-specific hrefs to rendered links
-    var phoneEl = document.getElementById('phone-call');
-    if (phoneEl) {
-      phoneEl.href = 'tel:' + phoneNumber;
+  window.quickActionPhone = function () {
+    window.quickActionClose();
+    window.location.href = 'tel:' + phoneNumber;
+  };
+
+  window.quickActionWhatsApp = function () {
+    window.quickActionClose();
+    window.open('https://wa.me/' + waNumber, '_blank');
+  };
+
+  window.quickActionService = function () {
+    window.quickActionClose();
+    window.location.hash = '#contact';
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
     }
-    var waEl = document.getElementById('whatsapp-call');
-    if (waEl && isNorthAmerica) {
+  };
+
+  window.quickActionDownload = function () {
+    window.quickActionClose();
+    const link = document.createElement('a');
+    link.href = cvHref;
+    link.download = cvDownloadName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
+  // Region-specific links. Markup renders the Tunisian profile by default.
+  getRegion().then((region) => {
+    if (region !== 'ca') return;
+
+    phoneNumber = '+15873177077';
+    cvHref = '/assets/aymen_ben_yedder_resume_ca.pdf';
+    cvDownloadName = 'aymen_ben_yedder_resume_ca.pdf';
+
+    const phoneEl = document.getElementById('phone-call');
+    if (phoneEl) phoneEl.href = 'tel:' + phoneNumber;
+
+    // Hide WhatsApp for North American visitors (inline style also removes it
+    // from the tab order).
+    const waEl = document.getElementById('whatsapp-call');
+    if (waEl) {
+      waEl.hidden = true;
       waEl.style.display = 'none';
     }
-    var cvEl = document.getElementById('download-cv');
+
+    const cvEl = document.getElementById('download-cv');
     if (cvEl) {
       cvEl.href = cvHref;
       cvEl.download = cvDownloadName;
     }
+  });
 
-    // ── EXTENSIVE CLICK LOGGING ──
-    // Log EVERY click on the page to troubleshoot slide/zoom issue
-    document.addEventListener('click', (e) => {
-      const target = e.target;
-      const targetId = target.id || 'no-id';
-      const targetTag = target.tagName;
-      const targetClass = target.className || 'no-class';
-      const targetHref = target.getAttribute('href') || 'no-href';
-      const computedStyle = window.getComputedStyle(target);
-      const transform = computedStyle.transform;
-      const transition = computedStyle.transition;
+  // Mobile-only: hide on desktop, reveal after a 3s delay on mobile.
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
-      console.log('[CLICK-LOG] tag=' + targetTag + ' | id=' + targetId + ' | class=' + targetClass + ' | href=' + targetHref + ' | transform=' + transform + ' | transition=' + transition);
-
-      // Check if clicking a tel: or mailto: link on desktop
-      if (targetHref && (targetHref.startsWith('tel:') || targetHref.startsWith('mailto:'))) {
-        const isMobile = window.matchMedia('(max-width: 768px)').matches;
-        console.log('[CLICK-LOG] tel/mailto link clicked | isMobile=' + isMobile);
-        if (!isMobile) {
-          console.log('[CLICK-LOG] Preventing default on tel/mailto on desktop');
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      }
-    }, true); // capture phase
-
-    // Hide on desktop — only show on mobile
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    console.log('[QuickActionPopup] Is mobile: ' + isMobile);
-
-    if (!isMobile) {
-      console.log('[QuickActionPopup] Desktop detected — hiding popup');
-      const popup = document.getElementById('quick-action-popup');
-      if (popup) popup.style.display = 'none';
-      return;
-    }
-
-    // Delay showing by 3 seconds
+  if (!isMobile) {
+    const popup = document.getElementById('quick-action-popup');
+    if (popup) popup.style.display = 'none';
+  } else {
     setTimeout(() => {
-      console.log('[QuickActionPopup] 3s delay complete — showing popup');
       const popup = document.getElementById('quick-action-popup');
-      if (popup) {
-        popup.style.display = 'flex';
-        console.log('[QuickActionPopup] Popup displayed');
-      }
+      if (popup) popup.style.display = 'flex';
     }, 3000);
+  }
 
-    // Global document click listener — close on backdrop click
-    document.addEventListener('click', (e) => {
-      if (e.target.id === 'quick-action-popup') {
-        console.log('[QuickActionPopup] Backdrop clicked, closing');
-        quickActionClose();
-      }
-    }, true);
-
-    window.quickActionClose = function() {
-      console.log('[QuickActionPopup] quickActionClose() called');
-      const popup = document.getElementById('quick-action-popup');
-      if (popup) {
-        popup.style.display = 'none';
-        console.log('[QuickActionPopup] Popup hidden');
-      }
-    };
-
-    window.quickActionPhone = function() {
-      console.log('[QuickActionPopup] Phone Call clicked');
-      quickActionClose();
-      window.location.href = 'tel:' + phoneNumber;
-    };
-
-    window.quickActionWhatsApp = function() {
-      console.log('[QuickActionPopup] WhatsApp Call clicked');
-      quickActionClose();
-      window.open('https://wa.me/' + waNumber, '_blank');
-    };
-
-    window.quickActionService = function() {
-      console.log('[QuickActionPopup] Demande Service clicked');
-      quickActionClose();
-      window.location.hash = '#contact';
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-
-    window.quickActionDownload = function() {
-      console.log('[QuickActionPopup] Download CV clicked');
-      quickActionClose();
-      const link = document.createElement('a');
-      link.href = cvHref;
-      link.download = cvDownloadName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    };
-
-    console.log('[QuickActionPopup] ============ SCRIPT END ============');
-  })();
+  // Close on backdrop click.
+  document.addEventListener('click', (e) => {
+    if (e.target instanceof Element && e.target.id === 'quick-action-popup') {
+      window.quickActionClose();
+    }
+  }, true);
 </script>

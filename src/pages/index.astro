@@ -572,40 +572,36 @@ article.card:hover .language-flag { opacity: 1; transform: scale(1.15); }
 </script>
 
 <script>
-  // Region-specific contact links
-  // North America = IANA timezone starts with America/
-  (function() {
-    var isNorthAmerica = false;
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz && tz.startsWith('America/')) {
-        isNorthAmerica = true;
-      }
-    } catch(e) {}
+  import { getRegion } from '../lib/region';
 
-    if (isNorthAmerica) {
-      // Hide WhatsApp for North American visitors
-      var waEl = document.getElementById('contact-whatsapp');
-      if (waEl) waEl.style.display = 'none';
+  // Region-specific contact links. Markup renders the Tunisian profile; the
+  // North-American profile is applied after the edge lookup resolves.
+  getRegion().then((region) => {
+    if (region !== 'ca') return;
 
-      // Switch phone to Canadian number
-      var phoneEl = document.getElementById('contact-phone');
-      if (phoneEl) {
-        phoneEl.href = 'tel:+15873177077';
-        var spans = phoneEl.getElementsByTagName('span');
-        if (spans[0]) spans[0].textContent = 'Phone Call';
-        if (spans[1]) spans[1].textContent = '+1 587 317 7077';
-      }
-
-      // Switch CV to Canadian version
-      var cvEl = document.getElementById('contact-cv');
-      if (cvEl) {
-        cvEl.href = '/assets/aymen_ben_yedder_resume_ca.pdf';
-        cvEl.download = 'aymen_ben_yedder_resume_ca.pdf';
-        var cvSpans = cvEl.getElementsByTagName('span');
-        if (cvSpans[0]) cvSpans[0].textContent = 'Download CV';
-        if (cvSpans[1]) cvSpans[1].textContent = 'Canadian CV';
-      }
+    // Hide WhatsApp for North American visitors (inline style keeps it out of
+    // the layout and the tab order).
+    const waEl = document.getElementById('contact-whatsapp');
+    if (waEl) {
+      waEl.hidden = true;
+      waEl.style.display = 'none';
     }
-  })();
+
+    // Switch phone to Canadian number
+    const phoneEl = document.getElementById('contact-phone');
+    if (phoneEl) {
+      phoneEl.href = 'tel:+15873177077';
+      const spans = phoneEl.getElementsByTagName('span');
+      if (spans[1]) spans[1].textContent = '+1 587 317 7077';
+    }
+
+    // Switch CV to Canadian version
+    const cvEl = document.getElementById('contact-cv');
+    if (cvEl) {
+      cvEl.href = '/assets/aymen_ben_yedder_resume_ca.pdf';
+      cvEl.download = 'aymen_ben_yedder_resume_ca.pdf';
+      const cvSpans = cvEl.getElementsByTagName('span');
+      if (cvSpans[1]) cvSpans[1].textContent = 'Canadian CV';
+    }
+  });
 </script>
